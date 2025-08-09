@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HOLOGAN Junias - Portfolio animé</title>
+  <style>
+    /* Reset & style global */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+      color: #333;
+      overflow-x: hidden;
+    }
+    /* Barre de navigation */
+    nav {
+      background-color: #0078d4;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    header {
+      background: #0078d4;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      animation: slideDown 1.5s ease-in-out;
+    }
+    header p {
+      font-size: 1.2em;
+      animation: slideUp 1.5s ease-in-out;
+    }
+    section {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease-in-out;
+    }
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    img {
+      display: block;
+      max-width: 250px;
+      margin: 20px auto;
+      border-radius: 10px;
+      animation: zoomIn 1.5s ease-in-out;
+    }
+    h2 {
+      color: #0078d4;
+      border-bottom: 2px solid #0078d4;
+      padding-bottom: 5px;
+    }
+    ul {
+      list-style-type: square;
+    }
+    a.mail-link {
+      display: inline-block;
+      padding: 12px 25px;
+      background-color: #0078d4;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+    a.mail-link:hover {
+      background-color: #005ea2;
+    }
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+    button#messageBtn {
+      background-color: #0078d4;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background-color 0.3s ease;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    button#messageBtn:hover {
+      background-color: #005ea2;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes slideDown {
+      from {transform: translateY(-50px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+    @keyframes slideUp {
+      from {transform: translateY(50px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+    @keyframes zoomIn {
+      from {transform: scale(0.8); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#about">À propos</a>
+    <a href="#skills">Compétences</a>
+    <a href="#projects">Projets</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header>
+    <h1>HOLOGAN Junias</h1>
+    <p>Futur Développeur Web & Étudiant en Psychologie</p>
+  </header>
+
+  <section id="about">
+    <h2>À propos</h2>
+    <img src="https://images.pexels.com/photos/4974912/pexels-photo-4974912.jpeg" alt="Travail sur ordinateur" />
+    <p>
+      Je suis étudiant en psychologie et passionné par le voyage. Actuellement, je me forme pour devenir un excellent créateur de sites web afin de gagner ma vie, être indépendant et prendre soin de ma famille. Je crois que la technologie peut transformer des vies, et je veux en faire partie.
+    </p>
+    <button id="messageBtn">Clique-moi !</button>
+  </section>
+
+  <section id="skills">
+    <h2>Compétences</h2>
+    <ul>
+      <li>HTML & CSS (débutant)</li>
+      <li>Apprentissage du JavaScript</li>
+      <li>Organisation & Gestion du temps</li>
+      <li>Communication et relation humaine</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projets</h2>
+    <p>Voici mon premier projet :</p>
+    <ul>
+      <li><a href="projet1.html">Ma première page web</a></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Pour me contacter, écris-moi à cette adresse email :</p>
+    <a href="mailto:hologanben1@gmail.com" class="mail-link">hologanben1@gmail.com</a>
+  </section>
+
+  <footer>
+    <p>© 2025 HOLOGAN Junias | Suivez-moi : 
+      <a href="#" style="color:lightblue;">LinkedIn</a> | 
+      <a href="#" style="color:lightblue;">GitHub</a>
+    </p>
+  </footer>
+
+  <script>
+    // Animation au scroll : affiche les sections quand visibles
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100) {
+          section.classList.add("show");
+        }
+      });
+    });
+    window.addEventListener("load", () => {
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100) {
+          section.classList.add("show");
+        }
+      });
+    });
+
+    // JavaScript bouton interactif
+    document.getElementById('messageBtn').addEventListener('click', () => {
+      alert("Bienvenue sur mon portfolio ! Je suis HOLOGAN Junias, futur développeur web.");
+    });
+  </script>
+
+</body>
+</html>
